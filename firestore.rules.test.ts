@@ -1,0 +1,102 @@
+/**
+ * Adversarial "Dirty Dozen" specification test matrix for CleanCanteen firestore.rules.
+ * Designed for verification against the Firebase Rules Emulator / Red Team checklist.
+ */
+
+export const DIRTY_DOZEN_TESTS = [
+  {
+    name: '1. Student self-assigning admin role on registration',
+    collection: 'users',
+    operation: 'create',
+    auth: { uid: 'stu_1', email: 'stu@college.edu', email_verified: true },
+    payload: { uid: 'stu_1', role: 'admin' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Student escalating own role on profile update',
+    collection: 'users',
+    operation: 'update',
+    auth: { uid: 'stu_1', email: 'stu@college.edu', email_verified: true },
+    payload: { role: 'admin' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Unverified email spoofing admin email',
+    collection: 'complaints',
+    operation: 'list',
+    auth: { uid: 'spoof_1', email: 'aniruddhapande07@gmail.com', email_verified: false },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. Student reading another student PII profile',
+    collection: 'users',
+    operation: 'get',
+    docId: 'stu_2',
+    auth: { uid: 'stu_1' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. Student listing all complaints without userId filter',
+    collection: 'complaints',
+    operation: 'list',
+    auth: { uid: 'stu_1' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Student creating complaint impersonating another student',
+    collection: 'complaints',
+    operation: 'create',
+    auth: { uid: 'stu_1' },
+    payload: { userId: 'stu_2', status: 'Pending' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Student creating complaint already marked Resolved',
+    collection: 'complaints',
+    operation: 'create',
+    auth: { uid: 'stu_1' },
+    payload: { userId: 'stu_1', status: 'Resolved' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Student updating own complaint status to Resolved',
+    collection: 'complaints',
+    operation: 'update',
+    docId: 'CC-2051',
+    auth: { uid: 'stu_1' },
+    payload: { status: 'Resolved' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Client forging backdated createdAt timestamp',
+    collection: 'complaints',
+    operation: 'create',
+    auth: { uid: 'stu_1' },
+    payload: { userId: 'stu_1', createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Shadow ghost field injection on complaint',
+    collection: 'complaints',
+    operation: 'create',
+    auth: { uid: 'stu_1' },
+    payload: { userId: 'stu_1', isApproved: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Path ID poisoning with illegal characters',
+    collection: 'complaints',
+    operation: 'create',
+    docId: 'bad$id!with/slash',
+    auth: { uid: 'stu_1' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Student sending spoofed notification to another student',
+    collection: 'notifications',
+    operation: 'create',
+    auth: { uid: 'stu_1' },
+    payload: { userId: 'stu_2', targetRole: 'student' },
+    expected: 'PERMISSION_DENIED',
+  },
+];

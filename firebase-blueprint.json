@@ -1,0 +1,261 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered student or canteen administrator profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "admin"]
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "fullName", "email", "studentId", "department", "role", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Campus canteen hygiene complaint submitted with live photograph.",
+      "type": "object",
+      "properties": {
+        "complaintId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Dirty Tables",
+            "Dirty Floors",
+            "Overflowing Dustbins",
+            "Dirty Washbasins",
+            "Dirty Table",
+            "Dirty Floor",
+            "Overflowing Dustbin",
+            "Dirty Washbasin",
+            "Food Counter Hygiene",
+            "Drinking Water Area",
+            "Washroom Cleanliness",
+            "Other"
+          ]
+        },
+        "location": {
+          "type": "string",
+          "enum": [
+            "Canteen Hall",
+            "Mess Area",
+            "Kitchen",
+            "Dining Tables",
+            "Washing Area",
+            "Washroom",
+            "Other"
+          ]
+        },
+        "zoneDetail": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["Low", "Medium", "High", "Critical"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "photoURL": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2048
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "In Progress", "Resolved"]
+        },
+        "assignedTo": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "managerRemarks": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "resolutionPhotoURL": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "aiSummary": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolvedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "complaintId",
+        "userId",
+        "studentName",
+        "studentId",
+        "category",
+        "location",
+        "severity",
+        "description",
+        "photoURL",
+        "status",
+        "assignedTo",
+        "managerRemarks",
+        "resolutionPhotoURL",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for students and canteen administrators.",
+      "type": "object",
+      "properties": {
+        "notificationId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetRole": {
+          "type": "string",
+          "enum": ["student", "admin"]
+        },
+        "complaintId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "type": {
+          "type": "string",
+          "enum": ["submitted", "in_progress", "resolved", "critical"]
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "notificationId",
+        "userId",
+        "targetRole",
+        "complaintId",
+        "title",
+        "message",
+        "type",
+        "isRead",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profiles keyed by Firebase Auth UID. Roles are strictly guarded."
+    },
+    "/complaints/{complaintId}": {
+      "schema": {
+        "$ref": "#/entities/Complaint"
+      },
+      "description": "Hygiene complaints submitted by students and managed by admins."
+    },
+    "/notifications/{notificationId}": {
+      "schema": {
+        "$ref": "#/entities/Notification"
+      },
+      "description": "Real-time notifications for students and admin staff."
+    }
+  }
+}

@@ -1,0 +1,51 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'aniruddhapande07@gmail.com') ||
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    // Student live evidence photos (filename starts with <uid>-)
+    match /complaint-photos/{fileName} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && isValidImageUpload()
+        && fileName.matches('^' + request.auth.uid + '-[0-9]+\\.(jpg|jpeg|png|webp)$');
+      allow delete: if isAdmin();
+    }
+
+    // Admin-only after-cleaning verification photos
+    match /resolution-photos/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin() && isValidImageUpload();
+    }
+
+    // User profile avatars (filename starts with <uid>-)
+    match /profile-photos/{fileName} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && isValidImageUpload()
+        && fileName.matches('^' + request.auth.uid + '-[0-9]+\\.(jpg|jpeg|png|webp)$');
+      allow delete: if isAdmin();
+    }
+
+    // Deny all other storage paths by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

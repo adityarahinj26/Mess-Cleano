@@ -1,0 +1,223 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default deny everything unless explicitly allowed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection validation probe for startup connectivity check
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // --- Shared Security Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedEmail()
+        && request.auth.token.email == 'aniruddhapande07@gmail.com';
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        isBootstrappedAdmin() ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        )
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUser(data) {
+      return data.keys().hasAll([
+          'uid', 'fullName', 'email', 'studentId', 'department', 'role', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'fullName', 'email', 'studentId', 'department', 'role', 'photoURL', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && data.studentId is string && data.studentId.size() >= 2 && data.studentId.size() <= 32
+        && data.department is string && data.department.size() >= 2 && data.department.size() <= 64
+        && data.role in ['student', 'admin']
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 2048))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidComplaint(data) {
+      return data.keys().hasAll([
+          'complaintId', 'userId', 'studentName', 'studentId', 'category', 'location',
+          'severity', 'description', 'photoURL', 'status', 'assignedTo',
+          'managerRemarks', 'resolutionPhotoURL', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'complaintId', 'userId', 'studentName', 'studentId', 'category', 'location',
+          'zoneDetail', 'severity', 'description', 'photoURL', 'status', 'assignedTo',
+          'managerRemarks', 'resolutionPhotoURL', 'aiSummary', 'createdAt', 'updatedAt', 'resolvedAt'
+        ])
+        && isValidId(data.complaintId)
+        && isValidId(data.userId)
+        && data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 80
+        && data.studentId is string && data.studentId.size() >= 2 && data.studentId.size() <= 32
+        && data.category in [
+          'Dirty Tables', 'Dirty Floors', 'Overflowing Dustbins', 'Dirty Washbasins',
+          'Dirty Table', 'Dirty Floor', 'Overflowing Dustbin', 'Dirty Washbasin',
+          'Food Counter Hygiene', 'Drinking Water Area', 'Washroom Cleanliness', 'Other'
+        ]
+        && data.location in [
+          'Canteen Hall', 'Mess Area', 'Kitchen', 'Dining Tables', 'Washing Area', 'Washroom', 'Other'
+        ]
+        && (!('zoneDetail' in data) || (data.zoneDetail is string && data.zoneDetail.size() <= 80))
+        && data.severity in ['Low', 'Medium', 'High', 'Critical']
+        && data.description is string && data.description.size() >= 5 && data.description.size() <= 1000
+        && data.photoURL is string && data.photoURL.size() >= 5 && data.photoURL.size() <= 2048
+        && data.status in ['Pending', 'In Progress', 'Resolved']
+        && data.assignedTo is string && data.assignedTo.size() <= 80
+        && data.managerRemarks is string && data.managerRemarks.size() <= 1000
+        && data.resolutionPhotoURL is string && data.resolutionPhotoURL.size() <= 2048
+        && (!('aiSummary' in data) || (data.aiSummary is string && data.aiSummary.size() <= 300))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('resolvedAt' in data) || data.resolvedAt is timestamp);
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll([
+          'notificationId', 'userId', 'targetRole', 'complaintId', 'title', 'message', 'type', 'isRead', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'notificationId', 'userId', 'targetRole', 'complaintId', 'title', 'message', 'type', 'isRead', 'createdAt'
+        ])
+        && isValidId(data.notificationId)
+        && isValidId(data.userId)
+        && data.targetRole in ['student', 'admin']
+        && isValidId(data.complaintId)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.message is string && data.message.size() >= 2 && data.message.size() <= 300
+        && data.type in ['submitted', 'in_progress', 'resolved', 'critical']
+        && data.isRead is bool
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && isValidUser(incoming())
+        && userId == request.auth.uid
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().role == 'student' || isBootstrappedAdmin());
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isValidUser(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'role', 'fullName', 'studentId', 'department', 'photoURL', 'updatedAt'
+          ])) ||
+          (request.auth.uid == userId
+            && incoming().role == existing().role
+            && incoming().email == existing().email
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'studentId', 'department', 'photoURL', 'updatedAt'
+            ]))
+        );
+      allow delete: if false;
+    }
+
+    match /complaints/{complaintId} {
+      allow get: if isSignedIn() && isValidId(complaintId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn()
+        && isValidId(complaintId)
+        && isValidComplaint(incoming())
+        && incoming().complaintId == complaintId
+        && incoming().userId == request.auth.uid
+        && (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
+          existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
+        )
+        && incoming().status == 'Pending'
+        && incoming().assignedTo == ''
+        && incoming().managerRemarks == ''
+        && incoming().resolutionPhotoURL == ''
+        && !('resolvedAt' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(complaintId)
+        && isValidComplaint(incoming())
+        && isAdmin()
+        && incoming().complaintId == existing().complaintId
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (existing().status != 'Resolved' || isAdmin())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'assignedTo', 'managerRemarks', 'resolutionPhotoURL', 'updatedAt', 'resolvedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(complaintId);
+    }
+
+    match /notifications/{notificationId} {
+      allow get: if isSignedIn()
+        && isValidId(notificationId)
+        && (existing().userId == request.auth.uid || (existing().targetRole == 'admin' && isAdmin()));
+      allow list: if isSignedIn()
+        && (resource.data.userId == request.auth.uid || (resource.data.targetRole == 'admin' && isAdmin()));
+      allow create: if isSignedIn()
+        && isValidId(notificationId)
+        && isValidNotification(incoming())
+        && incoming().notificationId == notificationId
+        && incoming().isRead == false
+        && incoming().createdAt == request.time
+        && (
+          exists(/databases/$(database)/documents/complaints/$(incoming().complaintId)) ||
+          existsAfter(/databases/$(database)/documents/complaints/$(incoming().complaintId))
+        )
+        && (
+          (incoming().targetRole == 'student' && (incoming().userId == request.auth.uid || isAdmin())) ||
+          (incoming().targetRole == 'admin' && incoming().userId == 'admin')
+        );
+      allow update: if isSignedIn()
+        && isValidId(notificationId)
+        && isValidNotification(incoming())
+        && (existing().userId == request.auth.uid || (existing().targetRole == 'admin' && isAdmin()))
+        && incoming().notificationId == existing().notificationId
+        && incoming().userId == existing().userId
+        && incoming().targetRole == existing().targetRole
+        && incoming().complaintId == existing().complaintId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['isRead']);
+      allow delete: if isAdmin() && isValidId(notificationId);
+    }
+  }
+}

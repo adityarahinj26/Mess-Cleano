@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanCanteen — My Complaints</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="000c0ccadbcf9976===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-burgundy': '#800020',
+        'brand-sage': '#7D9B76',
+        'brand-taupe': '#B8A99A',
+        'status-pending': '#B45309',
+        'on-status-pending': '#FFFFFF',
+        'status-pending-container': '#FEF3C7',
+        'on-status-pending-container': '#78350F',
+        'status-resolved': '#4B6845',
+        'on-status-resolved': '#FFFFFF',
+        'status-resolved-container': '#E4EDE2',
+        'on-status-resolved-container': '#243620',
+        'status-urgent': '#B91C1C',
+        'on-status-urgent': '#FFFFFF',
+        'status-urgent-container': '#FEE2E2',
+        'on-status-urgent-container': '#7F1D1D',
+        'status-progress': '#800020',
+        'on-status-progress': '#FFFFFF',
+        'status-progress-container': '#FCE7EC',
+        'on-status-progress-container': '#800020',
+        'light-primary': '#800020',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE7EC',
+        'light-on-primary-container': '#800020',
+        'light-secondary': '#7D9B76',
+        'light-on-secondary': '#1B2618',
+        'light-secondary-container': '#E4EDE2',
+        'light-on-secondary-container': '#243620',
+        'light-tertiary': '#8C6D5D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5ECE6',
+        'light-on-tertiary-container': '#3B2820',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#2B211E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EFE9DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FDFBF7',
+        'light-surface-container-low': '#F7F3EB',
+        'light-surface-container': '#EFE9DD',
+        'light-surface-container-high': '#E5DDD0',
+        'light-surface-container-highest': '#D8CEBE',
+        'light-on-surface': '#2B211E',
+        'light-surface-variant': '#F7F3EB',
+        'light-on-surface-variant': '#5C4D47',
+        'light-outline': '#8C7D6E',
+        'light-outline-variant': '#B8A99A',
+        'light-inverse-surface': '#2B211E',
+        'light-inverse-on-surface': '#FDFBF7',
+        'light-inverse-primary': '#F4B8C4',
+        'dark-primary': '#F4B8C4',
+        'dark-on-primary': '#4A0012',
+        'dark-primary-container': '#800020',
+        'dark-on-primary-container': '#FCE7EC',
+        'dark-secondary': '#A5C49E',
+        'dark-on-secondary': '#182615',
+        'dark-secondary-container': '#3A5235',
+        'dark-on-secondary-container': '#E4EDE2',
+        'dark-tertiary': '#D4BEB2',
+        'dark-on-tertiary': '#3B2820',
+        'dark-tertiary-container': '#5C453B',
+        'dark-on-tertiary-container': '#F5ECE6',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#1C1513',
+        'dark-on-background': '#FDFBF7',
+        'dark-surface': '#1C1513',
+        'dark-surface-dim': '#1C1513',
+        'dark-surface-bright': '#2B211E',
+        'dark-surface-container-lowest': '#140F0D',
+        'dark-surface-container-low': '#261D1A',
+        'dark-surface-container': '#312622',
+        'dark-surface-container-high': '#3D302B',
+        'dark-surface-container-highest': '#4B3C36',
+        'dark-on-surface': '#FDFBF7',
+        'dark-surface-variant': '#3D302B',
+        'dark-on-surface-variant': '#D4C6BA',
+        'dark-outline': '#B8A99A',
+        'dark-outline-variant': '#5C4D47',
+        'dark-inverse-surface': '#FDFBF7',
+        'dark-inverse-on-surface': '#2B211E',
+        'dark-inverse-primary': '#800020',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between">
+      <div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">My Complaints</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Track live cleanup progress</p>
+      </div>
+      <a href="../raise-complaint/RaiseComplaint.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">New</span>
+      </a>
+    </header>
+
+    <main class="flex flex-col gap-gutter-md px-gutter-lg pt-gutter-lg">
+      <!-- Search Bar -->
+      <div class="relative flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-outline absolute left-gutter-md pointer-events-none">search</span>
+        <input id="search-input" type="search" oninput="filterComplaints()" placeholder="Search by ID (#CC-2048) or location..." class="w-full pl-10 pr-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+      </div>
+
+      <!-- Status Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" onclick="setFilter(&#39;all&#39;, this)" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">All (4)</button>
+        <button type="button" onclick="setFilter(&#39;pending&#39;, this)" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">Pending</button>
+        <button type="button" onclick="setFilter(&#39;progress&#39;, this)" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">In Progress</button>
+        <button type="button" onclick="setFilter(&#39;resolved&#39;, this)" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">Resolved</button>
+      </div>
+
+      <!-- Complaints List -->
+      <section id="complaints-list" class="flex flex-col gap-gutter-md">
+        <!-- Card 1 -->
+        <a href="../complaint-details/ComplaintDetails.html" data-status="pending" data-search="cc-2048 table main mess wing b" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="complaint-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm hover:border-light-primary flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMbREXW7bQypyRgVKdgzta0f0Zp3bENf641iiMyenfbNT5YERFVcBaySGeY9qFCwAi-m3_U4v5Av7P4eWvGdDNvLNFzUQIOdMC3tmetXJdh5k9Cj_Z3thS0u3BBhcPLv5VFzZ6e_qZrPqmN94uPVWbNIKhKQFMpePQaUkeeQaGCpTSQizBL6anH7XlM1I1HcbvciZHHUYFNaQtgkJf_5_5IxSDaIFscJkQGSnZ5pE-UhjbvGZSfi0eGdY" alt="Dirty table" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0" data-stitch-original-src="db506e0e7aed68e3===../../images/dirty_table_photo.jpg">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">#CC-2048</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending-container text-on-status-pending-container font-label text-label-md">Pending</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Table — Main Mess Wing B</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">11 Dec 2026, 10:42 AM</p>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="../complaint-details/ComplaintDetails.html" data-status="progress" data-search="cc-2041 washbasin ground floor" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="complaint-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm hover:border-light-primary flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAye0C6CBPav21P_nObLhFcl1xxhOurH1pyk8VhGEslmYX5YcZm7RC3Uo427oos2_EBCnuB1eFDzY6xvGVsbJ1Iw5YxbsMlwIFEOLMoZsvYl5-BleSZx2yP2MnGoNcVqPDFuhbcya2vTWjx8oemIyyFwrTJsTcrJA2DhZ8dc_5TF8-FKKo5wsTOOXAEJodOjGQJsEqVZsmWHGMwq5CsPJIUm2cxtFB3J7BMPzYrz7cgaxcaYc4W17Y8QsXtWFH67PLw" alt="Clogged washbasin" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0" data-stitch-original-src="f01549d4b4dc5c54===../../images/clogged_washbasin_photo.jpg">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">#CC-2041</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-progress-container text-on-status-progress-container font-label text-label-md">In Progress</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Washbasin — Ground Floor</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 Dec 2026, 1:15 PM</p>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="../complaint-details/ComplaintDetails.html" data-status="pending" data-search="cc-2039 dustbin east exit" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="complaint-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm hover:border-light-primary flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrANz3YRPpijKGjGZcxPRTz_bGJkGpQ7TkRRytZPBORlQ8nsep2qRlq9kp_O_F1PSOX7SxoIoGSHKQMKY-gXRD_WuCYeetiA01DEH8eyGpn-iD68CassViWa3k0nA7NYn_YlRHGy64IyjjZ4WP_V9WgVkosp-5a-64LM-aY6jaoVVVxNsQMYGfNgj0jaDjRABrtp_2KlWRAiqHkYPsXcpLePPBMlggvEmgQRXqoryr9Y42Zbp7Lgif8VENhQtb1z0v-nlw" alt="Overflowing dustbin" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0" data-stitch-original-src="0bb3e51c80f32635===../../images/overflowing_dustbin_photo.jpg">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">#CC-2039</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending-container text-on-status-pending-container font-label text-label-md">Pending</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dustbin — East Exit</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 Dec 2026, 9:05 AM</p>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="../complaint-details/ComplaintDetails.html" data-status="resolved" data-search="cc-2035 food counter north block" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="complaint-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm hover:border-light-primary flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXlDzwxVhLw_1NTL-dw5X1kzJjdlWIgqs9JYzhDSEpwZ5Y0lqqDUayGXuAeCKLuOFwdJFXiQr3DTtzrAydZrYsjD2bFAYzrzW5_ycEm7ccPLJxPnuTDz1d8gxul7VaZfkJAlGWjSv3oXhNlFD19eRrnrde8HRUUzE-KLfe2BPqvpjl6MY2WFS6z_bGrA0qg_qufBZ0CqoBYe_XtrlHJfuRxkluqOhsfhVaJJdZpi-5C_h8-_ajMooqmK74ZOy4JnlxS0lB" alt="Cleaned food counter" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0" data-stitch-original-src="db33c9138f913bc2===../../images/clean_table_resolved_photo.jpg">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">#CC-2035</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-resolved-container text-on-status-resolved-container font-label text-label-md">Resolved</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Food Counter — North Block</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">09 Dec 2026, 4:30 PM</p>
+          </div>
+        </a>
+      </section>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden flex-col items-center text-center py-gutter-xl gap-gutter-md">
+        <div class="w-14 h-14 rounded-full bg-light-surface-container-low text-light-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">search_off</span>
+        </div>
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No matching complaints</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Try clearing your search or switching status filters.</p>
+      </div>
+    </main>
+
+    <!-- Student Bottom Navigation (exact parity with StudentHomeDashboard) -->
+    <nav aria-label="Student navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <a href="../student-home/StudentHomeDashboard.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+      </a>
+      <a href="../my-complaints/MyComplaints.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">assignment</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">My Reports</span>
+      </a>
+      <a href="../raise-complaint/RaiseComplaint.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Raise</span>
+      </a>
+      <a href="../profile/ProfileSettings.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let activeStatus = 'all';
+    function setFilter(status, btn) {
+      activeStatus = status;
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        c.className = 'filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0';
+      });
+      btn.className = 'filter-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0';
+      filterComplaints();
+    }
+    function filterComplaints() {
+      const q = document.getElementById('search-input').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.complaint-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const matchStatus = activeStatus === 'all' || card.dataset.status === activeStatus;
+        const matchText = !q || card.dataset.search.includes(q);
+        if (matchStatus && matchText) {
+          card.classList.remove('hidden'); card.classList.add('flex');
+          visible++;
+        } else {
+          card.classList.add('hidden'); card.classList.remove('flex');
+        }
+      });
+      const empty = document.getElementById('empty-state');
+      if (visible === 0) { empty.classList.remove('hidden'); empty.classList.add('flex'); }
+      else { empty.classList.add('hidden'); empty.classList.remove('flex'); }
+    }
+  </script>
+
+
+</body></html>

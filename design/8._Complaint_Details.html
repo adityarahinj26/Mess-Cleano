@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanCanteen — Complaint Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="000c0ccadbcf9976===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-burgundy': '#800020',
+        'brand-sage': '#7D9B76',
+        'brand-taupe': '#B8A99A',
+        'status-pending': '#B45309',
+        'on-status-pending': '#FFFFFF',
+        'status-pending-container': '#FEF3C7',
+        'on-status-pending-container': '#78350F',
+        'status-resolved': '#4B6845',
+        'on-status-resolved': '#FFFFFF',
+        'status-resolved-container': '#E4EDE2',
+        'on-status-resolved-container': '#243620',
+        'status-urgent': '#B91C1C',
+        'on-status-urgent': '#FFFFFF',
+        'status-urgent-container': '#FEE2E2',
+        'on-status-urgent-container': '#7F1D1D',
+        'status-progress': '#800020',
+        'on-status-progress': '#FFFFFF',
+        'status-progress-container': '#FCE7EC',
+        'on-status-progress-container': '#800020',
+        'light-primary': '#800020',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE7EC',
+        'light-on-primary-container': '#800020',
+        'light-secondary': '#7D9B76',
+        'light-on-secondary': '#1B2618',
+        'light-secondary-container': '#E4EDE2',
+        'light-on-secondary-container': '#243620',
+        'light-tertiary': '#8C6D5D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5ECE6',
+        'light-on-tertiary-container': '#3B2820',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#2B211E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EFE9DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FDFBF7',
+        'light-surface-container-low': '#F7F3EB',
+        'light-surface-container': '#EFE9DD',
+        'light-surface-container-high': '#E5DDD0',
+        'light-surface-container-highest': '#D8CEBE',
+        'light-on-surface': '#2B211E',
+        'light-surface-variant': '#F7F3EB',
+        'light-on-surface-variant': '#5C4D47',
+        'light-outline': '#8C7D6E',
+        'light-outline-variant': '#B8A99A',
+        'light-inverse-surface': '#2B211E',
+        'light-inverse-on-surface': '#FDFBF7',
+        'light-inverse-primary': '#F4B8C4',
+        'dark-primary': '#F4B8C4',
+        'dark-on-primary': '#4A0012',
+        'dark-primary-container': '#800020',
+        'dark-on-primary-container': '#FCE7EC',
+        'dark-secondary': '#A5C49E',
+        'dark-on-secondary': '#182615',
+        'dark-secondary-container': '#3A5235',
+        'dark-on-secondary-container': '#E4EDE2',
+        'dark-tertiary': '#D4BEB2',
+        'dark-on-tertiary': '#3B2820',
+        'dark-tertiary-container': '#5C453B',
+        'dark-on-tertiary-container': '#F5ECE6',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#1C1513',
+        'dark-on-background': '#FDFBF7',
+        'dark-surface': '#1C1513',
+        'dark-surface-dim': '#1C1513',
+        'dark-surface-bright': '#2B211E',
+        'dark-surface-container-lowest': '#140F0D',
+        'dark-surface-container-low': '#261D1A',
+        'dark-surface-container': '#312622',
+        'dark-surface-container-high': '#3D302B',
+        'dark-surface-container-highest': '#4B3C36',
+        'dark-on-surface': '#FDFBF7',
+        'dark-surface-variant': '#3D302B',
+        'dark-on-surface-variant': '#D4C6BA',
+        'dark-outline': '#B8A99A',
+        'dark-outline-variant': '#5C4D47',
+        'dark-inverse-surface': '#FDFBF7',
+        'dark-inverse-on-surface': '#2B211E',
+        'dark-inverse-primary': '#800020',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface flex flex-col pb-12">
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../my-complaints/MyComplaints.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to My Complaints" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Complaint Details</h1>
+          <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">#CC-2035</p>
+        </div>
+      </div>
+      <span data-component-id="badge-resolved" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-resolved-container text-on-status-resolved-container">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Resolved</span>
+      </span>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-gutter-lg pt-gutter-lg">
+      <!-- Original Photo & Description -->
+      <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Reported Photo</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">09 Dec 2026, 4:30 PM</span>
+        </div>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMbREXW7bQypyRgVKdgzta0f0Zp3bENf641iiMyenfbNT5YERFVcBaySGeY9qFCwAi-m3_U4v5Av7P4eWvGdDNvLNFzUQIOdMC3tmetXJdh5k9Cj_Z3thS0u3BBhcPLv5VFzZ6e_qZrPqmN94uPVWbNIKhKQFMpePQaUkeeQaGCpTSQizBL6anH7XlM1I1HcbvciZHHUYFNaQtgkJf_5_5IxSDaIFscJkQGSnZ5pE-UhjbvGZSfi0eGdY" alt="Original reported dirty dining table" class="w-full h-52 object-cover rounded-DEFAULT" data-stitch-original-src="db506e0e7aed68e3===../../images/dirty_table_photo.jpg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">Food Counter — North Block</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending-container text-on-status-pending-container font-label text-label-md">High Severity</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface mt-gutter-xs text-pretty">
+            Food trays and spilled gravy left uncleaned across two tables near the North Block serving counter during evening snacks.
+          </p>
+        </div>
+      </section>
+
+      <!-- Manager Remarks & After-Cleaning Photo -->
+      <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmfUaO8R30O7pMe1-bNNkuqlnji_tuYogBc6C6w4IvmxYA0lkEQ8qbnDX3knfaTQr5iCsjrHAUI7AdAdu4ncY77c1UxjghRByGYq2FHL_K5su2EElGCZgVVU59s0kO3VRSak4I3fSQQWwuXOGywMo5jxd7qVHYdmETwlAFW7Xu2Ex6fGFAOtCLQy1ZHHJ2qfG2WTliNyFoiWGLRuHPYvgb7z2wM92REIUFGjXuTlIKzh6Fulje" alt="Priya Nair" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="187460202cb87c76===../../images/avatar_admin.jpg">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Manager Remarks</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Priya Nair · Canteen Supervisor</p>
+          </div>
+        </div>
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+            &#34;Assigned housekeeping staff Ramesh K. immediately. Tables wiped with food-grade sanitizer and waste trays cleared.&#34;
+          </p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-status-resolved">After-Cleaning Verification Photo</span>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXlDzwxVhLw_1NTL-dw5X1kzJjdlWIgqs9JYzhDSEpwZ5Y0lqqDUayGXuAeCKLuOFwdJFXiQr3DTtzrAydZrYsjD2bFAYzrzW5_ycEm7ccPLJxPnuTDz1d8gxul7VaZfkJAlGWjSv3oXhNlFD19eRrnrde8HRUUzE-KLfe2BPqvpjl6MY2WFS6z_bGrA0qg_qufBZ0CqoBYe_XtrlHJfuRxkluqOhsfhVaJJdZpi-5C_h8-_ajMooqmK74ZOy4JnlxS0lB" alt="Cleaned and sanitized dining table" class="w-full h-44 object-cover rounded-DEFAULT border border-status-resolved-container" data-stitch-original-src="db33c9138f913bc2===../../images/clean_table_resolved_photo.jpg">
+        </div>
+      </section>
+
+      <!-- Progress Timeline -->
+      <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Complaint Timeline</h2>
+        <ol class="flex flex-col gap-gutter-md">
+          <li class="flex items-start gap-gutter-md">
+            <div class="w-7 h-7 rounded-full bg-status-resolved text-on-status-resolved flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+            </div>
+            <div class="flex-1">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Resolved &amp; Verified</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">09 Dec 2026, 5:08 PM · Photo uploaded</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-gutter-md">
+            <div class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">mop</span>
+            </div>
+            <div class="flex-1">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Assigned to Cleaning Staff</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">09 Dec 2026, 4:40 PM · Ramesh K.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-gutter-md">
+            <div class="w-7 h-7 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
+            </div>
+            <div class="flex-1">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Complaint Submitted</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">09 Dec 2026, 4:30 PM · Aarav Sharma</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

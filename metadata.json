@@ -1,0 +1,10 @@
+{
+  "name": "CleanCanteen",
+  "description": "Smart Canteen Hygiene Monitoring & Complaint Management System with live photo capture, real-time Firestore tracking, and admin analytics.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

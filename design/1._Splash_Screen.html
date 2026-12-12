@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanCanteen — Splash</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="000c0ccadbcf9976===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-burgundy': '#800020',
+        'brand-sage': '#7D9B76',
+        'brand-taupe': '#B8A99A',
+        'status-pending': '#B45309',
+        'on-status-pending': '#FFFFFF',
+        'status-pending-container': '#FEF3C7',
+        'on-status-pending-container': '#78350F',
+        'status-resolved': '#4B6845',
+        'on-status-resolved': '#FFFFFF',
+        'status-resolved-container': '#E4EDE2',
+        'on-status-resolved-container': '#243620',
+        'status-urgent': '#B91C1C',
+        'on-status-urgent': '#FFFFFF',
+        'status-urgent-container': '#FEE2E2',
+        'on-status-urgent-container': '#7F1D1D',
+        'status-progress': '#800020',
+        'on-status-progress': '#FFFFFF',
+        'status-progress-container': '#FCE7EC',
+        'on-status-progress-container': '#800020',
+        'light-primary': '#800020',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FCE7EC',
+        'light-on-primary-container': '#800020',
+        'light-secondary': '#7D9B76',
+        'light-on-secondary': '#1B2618',
+        'light-secondary-container': '#E4EDE2',
+        'light-on-secondary-container': '#243620',
+        'light-tertiary': '#8C6D5D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5ECE6',
+        'light-on-tertiary-container': '#3B2820',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#2B211E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EFE9DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FDFBF7',
+        'light-surface-container-low': '#F7F3EB',
+        'light-surface-container': '#EFE9DD',
+        'light-surface-container-high': '#E5DDD0',
+        'light-surface-container-highest': '#D8CEBE',
+        'light-on-surface': '#2B211E',
+        'light-surface-variant': '#F7F3EB',
+        'light-on-surface-variant': '#5C4D47',
+        'light-outline': '#8C7D6E',
+        'light-outline-variant': '#B8A99A',
+        'light-inverse-surface': '#2B211E',
+        'light-inverse-on-surface': '#FDFBF7',
+        'light-inverse-primary': '#F4B8C4',
+        'dark-primary': '#F4B8C4',
+        'dark-on-primary': '#4A0012',
+        'dark-primary-container': '#800020',
+        'dark-on-primary-container': '#FCE7EC',
+        'dark-secondary': '#A5C49E',
+        'dark-on-secondary': '#182615',
+        'dark-secondary-container': '#3A5235',
+        'dark-on-secondary-container': '#E4EDE2',
+        'dark-tertiary': '#D4BEB2',
+        'dark-on-tertiary': '#3B2820',
+        'dark-tertiary-container': '#5C453B',
+        'dark-on-tertiary-container': '#F5ECE6',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#1C1513',
+        'dark-on-background': '#FDFBF7',
+        'dark-surface': '#1C1513',
+        'dark-surface-dim': '#1C1513',
+        'dark-surface-bright': '#2B211E',
+        'dark-surface-container-lowest': '#140F0D',
+        'dark-surface-container-low': '#261D1A',
+        'dark-surface-container': '#312622',
+        'dark-surface-container-high': '#3D302B',
+        'dark-surface-container-highest': '#4B3C36',
+        'dark-on-surface': '#FDFBF7',
+        'dark-surface-variant': '#3D302B',
+        'dark-on-surface-variant': '#D4C6BA',
+        'dark-outline': '#B8A99A',
+        'dark-outline-variant': '#5C4D47',
+        'dark-inverse-surface': '#FDFBF7',
+        'dark-inverse-on-surface': '#2B211E',
+        'dark-inverse-primary': '#800020',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-container-lowest flex flex-col justify-between px-gutter-xl py-gutter-xl">
+    <!-- Top Campus Tag -->
+    <header class="flex items-center justify-center pt-gutter-lg">
+      <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Campus Hygiene Initiative</span>
+      </div>
+    </header>
+
+    <!-- Center Brand + Illustration -->
+    <main class="flex flex-col items-center text-center gap-gutter-xl my-auto py-gutter-xl">
+      <div class="w-64 h-64 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md shadow-sm flex items-center justify-center overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1wWK2LoXbJqchlWotVYGIHzIep0g4UvoXMJCGabjJCJTIS1QCRh7Vp5jrGpCz0CmZkPjicp2mCfAlVIpqVb98Az_Q7l6OOUCkX85T8vgZNfUIKJ-9tjRqL51-9-zF08Bj0Fk8jj09zlC-zBc-klGXQ0ezeyXQjOkapmgBFcb5OLLw8cr-RWyMt_-Z9hn3fSAd8SlUOvFi5zErawBTLi8tCC-dULliLQ-cdAbFPuNgYDKh9D8NcKKkj6xdNYS772qok-w_" alt="Sparkling clean college canteen dining hall illustration" class="w-full h-full object-cover rounded-lg" data-stitch-original-src="85d47cae42f944e2===../../images/splash_hygiene_illustration.jpg">
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-light-primary text-light-on-primary shadow-md mb-gutter-xs">
+          <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">sanitizer</span>
+        </div>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tracking-tight">
+          CleanCanteen
+        </h1>
+        <p data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+          Clean Spaces, Healthy Places
+        </p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-xs text-pretty mt-gutter-xs">
+          Snap and report canteen hygiene issues in seconds so campus dining stays spotless for everyone.
+        </p>
+      </div>
+    </main>
+
+    <!-- Bottom CTA + Progress -->
+    <footer class="flex flex-col items-center gap-gutter-md pb-gutter-md">
+      <a href="../login/LoginScreen.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary shadow-sm hover:bg-light-on-secondary-container active:scale-95 transition-transform duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+      <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="w-2 h-2 rounded-full bg-light-primary"></span>
+        <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+        <span class="w-2 h-2 rounded-full bg-light-outline-variant"></span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm ml-gutter-xs">v2.4 Smart Campus Mess</span>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
